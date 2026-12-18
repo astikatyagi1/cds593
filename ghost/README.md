@@ -24,6 +24,7 @@ Needs Docker and Python 3 with `requests`, `mysql-replication`, `cryptography`
 | `scanner/scan.py` | scans 8 layers: db, binlog, innodb_raw, content, stdout, mail, public_web, admin_api |
 | `scanner/report.py` | per-user, per-layer, per-phase tables + proposal metrics |
 | `results/baseline/` | the reference run on unmodified Ghost (registry, 4 scans, summary) |
+| `results/baseline-24h/` | a second baseline run left up for a day, with the 24 h scan (t4) |
 | `results/patched/` | the same audit on Ghost with the fixes |
 | `CLASSIFICATION.md` | every surviving trace classified as policy / non-compliant / bug |
 | `fixes/` | patch for the bugs and non-compliant traces, plus the patched image build |
@@ -31,8 +32,13 @@ Needs Docker and Python 3 with `requests`, `mysql-replication`, `cryptography`
 ## Scan phases
 
 t0 before deletion · t1 right after · t2 after 10 min (background jobs, InnoDB purge) ·
-t3 after restarting Ghost and MySQL. The proposal's 24 h scan has not been run yet:
-re-run `scanner/scan.py <registry> t4-24h <out>` on a stack left running for a day.
+t3 after restarting Ghost and MySQL · t4 24 h after deletion.
+
+The 24 h scan was run on a separate baseline stack (deleted Dec 7, 2026 at 4:15 PM ET,
+scanned Dec 8 at 5:19 PM ET) with `scanner/scan.py <registry> t4-24h <out>`. It is identical
+to t3: user A still has 13/13 tokens held by the app (6/13 public), member M 7/8 (2/8 public),
+and M's magic-link tokens are still in the database. See `results/baseline-24h/summary.md`.
+The patched build was scanned through t3 only.
 
 ## Notes
 
