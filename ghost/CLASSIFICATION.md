@@ -14,7 +14,7 @@ Categories are engineering judgments based on the code, docs and GDPR Art. 17, n
 | 6 | Post revisions incl. text edited away, author nulled | A | Policy | `lib/PostRevisions.js` `removeAuthorFromRevisions()` | none |
 | 7 | Image inside a kept post | A | Policy | belongs to the post | none |
 | 8 | M's comment and reply stay public, author shown as nobody; P's like on M's comment stays | M | Policy | `comments.member_id` `setNullDelete`, keeps threads intact | optional: let member choose |
-| 9 | Magic-link tokens with M's email, name, IP, referrer | M | Policy (time-limited) | `services/members/jobs/clean-tokens.js` deletes tokens > 24 h old daily (gone in 24-48 h; not yet confirmed by a 24 h scan) | none |
+| 9 | Magic-link tokens with M's email, name, IP, referrer | M | Policy (time-limited) | `services/members/jobs/clean-tokens.js` deletes tokens > 24 h old once a day; the 24 h scan still found them in `tokens`, so they last 24-48 h | none |
 | 10 | Label named after M | M | Policy | labels are admin-created site objects | none |
 | 11 | Request logs contain A's user id, upload file names, post titles | A, M | Policy (caveat) | normal access logs; `logging.rotation.enabled: false` by default | document; enable rotation |
 | 12 | Emails already sent (invite, reset, signup, comment notifications with M's text) | A, M | Outside Ghost | mail lives with provider/recipients | none |
